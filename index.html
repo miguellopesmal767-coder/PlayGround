@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>LUMINA: Reinos da Aurora</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="splash" class="screen active">
+    <div class="aurora"></div>
+    <div class="logo"><span>LUMINA</span><small>REINOS DA AURORA</small></div>
+  </div>
+
+  <main id="titleScreen" class="screen">
+    <div class="title-sky"><div class="title-crystal">◆</div></div>
+    <section class="title-card">
+      <div class="logo small"><span>LUMINA</span><small>REINOS DA AURORA</small></div>
+      <button class="menu-btn" data-action="new">Novo jogo</button>
+      <button class="menu-btn" data-action="continue">Continuar</button>
+      <button class="menu-btn" data-action="load">Carregar</button>
+      <button class="menu-btn" data-action="characters">Personagens</button>
+      <button class="menu-btn" data-action="settings">Configurações</button>
+      <button class="menu-btn" data-action="credits">Créditos</button>
+    </section>
+  </main>
+
+  <section id="creator" class="modal screen">
+    <div class="panel creator-panel">
+      <h2>Escolha seu viajante</h2>
+      <div class="twin-grid">
+        <button class="twin selected" data-character="Ren"><div class="portrait ren">R</div><b>Ren</b><span>Espadachim da Aurora</span></button>
+        <button class="twin" data-character="Yuna"><div class="portrait yuna">Y</div><b>Yuna</b><span>Guardiã da Aurora</span></button>
+      </div>
+      <label>Nome do viajante</label>
+      <input id="playerName" maxlength="14" value="Ren" />
+      <button class="confirm" id="startGame">Começar aventura</button>
+    </div>
+  </section>
+
+  <section id="hud" class="screen hud">
+    <div class="top-left">
+      <div class="player-bar"><span id="hudName">Ren</span><small>Lv. <b id="hudLevel">1</b></small></div>
+      <div class="bars"><div class="bar hp"><i id="hpFill"></i></div><div class="bar stamina"><i id="staminaFill"></i></div></div>
+      <div class="objective"><b id="objectiveTitle">Fragmento do Vale</b><small id="objectiveText">Encontre Piu e derrote os slimes</small></div>
+    </div>
+    <div class="minimap"><canvas id="miniCanvas" width="136" height="136"></canvas><span>N</span></div>
+    <div class="top-right"><button id="pauseBtn" class="gear" aria-label="Configurações">⚙</button></div>
+    <div id="joystick" class="joystick"><div id="stick"></div></div>
+    <div class="combat-buttons">
+      <button id="attackBtn" class="round attack">⚔</button>
+      <button id="skillBtn" class="round skill">✦</button>
+      <button id="ultBtn" class="round ult">✹</button>
+      <button id="jumpBtn" class="round small-action">↑</button>
+      <button id="dodgeBtn" class="round small-action">↯</button>
+      <button id="interactBtn" class="round small-action">!</button>
+    </div>
+    <div id="team" class="team"></div>
+    <div id="toast" class="toast"></div>
+  </section>
+
+  <section id="pause" class="modal screen">
+    <div class="pause-menu panel">
+      <h2>Pausa</h2>
+      <button data-pause="map">Mapa</button><button data-pause="bag">Mochila</button><button data-pause="team">Equipe</button>
+      <button data-pause="missions">Missões</button><button data-pause="craft">Cozinha & Forja</button><button data-pause="settings">Configurações</button>
+      <button id="resumeBtn">Retomar</button>
+    </div>
+  </section>
+
+  <section id="panelModal" class="modal screen"><div class="panel wide"><button class="close">×</button><div id="panelContent"></div></div></section>
+
+  <script src="game.js"></script>
+</body>
+</html>
